@@ -1,0 +1,10 @@
+Subject: Quick pilot: SkyGrid UK dark-sky map & weekly Club Brief
+
+Hi [Club / Observatory Team],
+
+I've built a lightweight, privacy-conscious UK sky-conditions prototype called SkyGrid UK (open crowd sky reports, multi-source prep percentages, Red-Light mode, and a weekly Club Brief). I'm running a free pilot with North East observers and would love to include [Sunderland Astronomical Society / Battlesteads Observatory / Kielder Observatory] as a verified pin with a simple status line.
+
+No cost, no logins required for observers—happy to send the link and adjust your pin wording however you prefer.
+
+Best,
+Harry
