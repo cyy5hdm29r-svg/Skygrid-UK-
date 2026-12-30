@@ -1,0 +1,26 @@
+name: SkyGrid Snapshot
+
+on:
+  schedule:
+    - cron: "0 17 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch Open-Meteo NE snapshot
+        run: |
+          mkdir -p data/snapshots
+          curl -sf "https://api.open-meteo.com/v1/forecast?latitude=54.95&longitude=-1.60&hourly=cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high&timezone=Europe%2FLondon&forecast_days=1" \
+            -o data/snapshots/latest.json
+      - name: Commit if changed
+        run: |
+          git config user.name "skygrid-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/snapshots/latest.json
+          git diff --staged --quiet || (git commit -m "chore: refresh sky snapshot" && git push)
