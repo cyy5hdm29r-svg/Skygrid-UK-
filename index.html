@@ -1,0 +1,73 @@
+data/clubs.json
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SkyGrid UK — Dark-Sky Pilot</title>
+  <style>
+    :root { --bg: #0b1020; --fg: #eef2ff; --card: #141c33; --accent: #7aa2f7; }
+    body.red-light { --bg: #140000; --fg: #ff6b6b; --card: #240404; --accent: #ff3b30; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--fg); padding: 1.25rem; }
+    header { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+    button { background: var(--card); color: var(--fg); border: 1px solid var(--accent); padding: 0.5rem 0.9rem; border-radius: 0.5rem; cursor: pointer; }
+    .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .card { background: var(--card); border-radius: 0.75rem; padding: 1rem; border: 1px solid rgba(255,255,255,0.12); }
+    pre { white-space: pre-wrap; word-break: break-word; font-size: 0.85rem; margin: 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1 style="margin:0;font-size:1.35rem;">SkyGrid UK</h1>
+      <small>Static dark-sky pilot — North East England</small>
+    </div>
+    <button id="redToggle" type="button">Toggle Red-Light</button>
+  </header>
+
+  <div class="grid">
+    <section class="card">
+      <h2 style="margin-top:0;font-size:1.05rem;">Verified Clubs & Observatories</h2>
+      <ul id="clubsList"><li>Loading…</li></ul>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0;font-size:1.05rem;">Latest Cloud Snapshot</h2>
+      <pre id="snapshotBox">Waiting for first Actions run…</pre>
+    </section>
+  </div>
+
+  <script>
+    document.getElementById('redToggle').addEventListener('click', () => {
+      document.body.classList.toggle('red-light');
+    });
+
+    fetch('./data/clubs.json')
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(data => {
+        const ul = document.getElementById('clubsList');
+        ul.innerHTML = '';
+        (data.clubs || []).forEach(c => {
+          const li = document.createElement('li');
+          li.textContent = `${c.name} (${c.lat.toFixed(2)}, ${c.lon.toFixed(2)}) — ${c.notes}`;
+          ul.appendChild(li);
+        });
+      })
+      .catch(() => {
+        document.getElementById('clubsList').innerHTML = '<li>Could not load data/clubs.json</li>';
+      });
+
+    fetch('./data/snapshots/latest.json')
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(data => {
+        const times = data.hourly?.time?.slice(0, 6) || [];
+        const cloud = data.hourly?.cloud_cover?.slice(0, 6) || [];
+        const lines = times.map((t, i) => `${t}  —  ${cloud[i]}% cloud`);
+        document.getElementById('snapshotBox').textContent = lines.join('\n') || 'Snapshot empty';
+      })
+      .catch(() => {
+        document.getElementById('snapshotBox').textContent = 'No snapshot yet. Run Actions → SkyGrid Snapshot.';
+      });
+  </script>
+</body>
+</html>
