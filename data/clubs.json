@@ -1,0 +1,24 @@
+{
+  "updated": "2026-12-30",
+  "region": "North East England",
+  "clubs": [
+    {
+      "name": "Sunderland Astronomical Society",
+      "lat": 54.9069,
+      "lon": -1.3838,
+      "notes": "Community society and observing events."
+    },
+    {
+      "name": "Battlesteads Observatory",
+      "lat": 55.0986,
+      "lon": -2.2381,
+      "notes": "Dark-sky observatory near Wark, Northumberland."
+    },
+    {
+      "name": "Kielder Observatory",
+      "lat": 55.2356,
+      "lon": -2.5764,
+      "notes": "Northumberland International Dark Sky Park observatory."
+    }
+  ]
+}
